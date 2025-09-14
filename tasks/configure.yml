@@ -10,12 +10,6 @@
     chdir: "{{ qrencode_dir }}"
   environment: "{{ go_env }}"
 
-- name: OpenVPN-UI | Configure | Ensure openvpn-ui binary execute
-  file: 
-    path: "/opt/openvpn-ui/openvpn-ui"
-    mode: "0755"
-    state: file
-
 - name: OpenVPN-UI | Configure | Create db directory
   file: 
     path: "{{ build_dir }}/db/"
@@ -81,6 +75,6 @@
 - name: OpenVPN-UI | Configure | Create client directory
   file: 
     path: "{{ openvpn_path }}/clients"
-    mode: 0644
+    mode: 0755
     state: directory
     owner: root

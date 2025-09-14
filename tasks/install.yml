@@ -98,6 +98,18 @@
     CGO_ENABLED: 1
     CC: "musl-gcc"
 
+- name: OpenVPN-UI | Install | Extract archive
+  unarchive:
+    src: "{{ build_dir }}/openvpn-ui.tar.gz"
+    dest: "{{ build_dir }}"
+    remote_src: yes
+
+- name: OpenVPN-UI | Install | Ensure binary is executable
+  file:
+    path: "{{ build_dir }}/openvpn-ui"
+    mode: '0755'
+    state: file
+
 - name: OpenVPN-UI | Install | Check if repo qrencode directory exists
   stat:
     path: "{{ qrencode_dir }}"
